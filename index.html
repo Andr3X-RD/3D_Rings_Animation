@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>3D Rings Animation</title>
+  <style>
+    :root{
+      --bg:#000;
+      --ring-border:3px;
+      --base-color: rgb(124, 124, 124);
+    }
+
+    *{ margin:0; padding:0; box-sizing:border-box; }
+
+    html,body{
+      height:100%;
+      background:var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    body{
+      display:flex;
+      flex-direction: column;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+    }
+
+    .scene{
+      position:relative;
+      width: min(80vmin, 900px);
+      height: min(60vmin, 600px);
+      transform-style:preserve-3d;
+      perspective: 900px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .container{
+      position:relative;
+      width:100%;
+      height:100%;
+      transform: rotateX(70deg) translateZ(0);
+      transform-style: preserve-3d;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .circle{
+      position:absolute;
+      left:50%;
+      top:50%;
+      transform-style: preserve-3d;
+      background:transparent;
+      aspect-ratio:1 / 1;
+      border-radius:50%;
+      border: var(--ring-border) solid var(--base-color);
+      width: calc(var(--i) * 2.5vmin);
+      transform: translate(-50%, -50%);
+      box-shadow:
+        0 0 15px rgba(124,124,124,0.6),
+        inset 0 0 8px rgba(124,124,124,0.18);
+      mix-blend-mode: screen;
+      filter: hue-rotate(0deg) saturate(140%);
+      animation: animate 3.4s ease-in-out calc(var(--i) * 0.08s) infinite;
+    }
+
+    .circle::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:inherit;
+      pointer-events:none;
+      transform: translateZ(calc(var(--i) * -4px));
+    }
+
+    @keyframes animate {
+      0%,100%{
+        transform: translate(-50%, -50%) rotateZ(0deg) translateY(0) translateZ(0);
+        filter: hue-rotate(0deg) saturate(140%);
+        opacity: 1;
+      }
+      50%{
+        transform: translate(-50%, -50%) rotateZ(0deg) translateY(calc(var(--i) * -1.3vmin)) translateZ(0);
+        filter: hue-rotate(360deg) saturate(180%);
+        opacity: 0.95;
+      }
+    }
+
+    @media (max-width:600px){
+      .circle{ width: calc(var(--i) * 3vmin); }
+    }
+
+    .glow{
+      position:absolute;
+      width:80%;
+      height:80%;
+      border-radius:50%;
+      pointer-events:none;
+      filter: blur(40px);
+      mix-blend-mode: screen;
+      opacity: 0.25;
+    }
+
+    footer{
+      position: absolute;
+      bottom: 10px;
+      text-align: center;
+      color: #fff;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="container">
+      <div class="circle" style="--i:1"></div>
+      <div class="circle" style="--i:2"></div>
+      <div class="circle" style="--i:3"></div>
+      <div class="circle" style="--i:4"></div>
+      <div class="circle" style="--i:5"></div>
+      <div class="circle" style="--i:6"></div>
+      <div class="circle" style="--i:7"></div>
+      <div class="circle" style="--i:8"></div>
+      <div class="circle" style="--i:9"></div>
+      <div class="circle" style="--i:10"></div>
+      <div class="circle" style="--i:11"></div>
+      <div class="circle" style="--i:12"></div>
+      <div class="circle" style="--i:13"></div>
+      <div class="circle" style="--i:14"></div>
+      <div class="circle" style="--i:15"></div>
+      <div class="circle" style="--i:16"></div>
+      <div class="circle" style="--i:17"></div>
+      <div class="circle" style="--i:18"></div>
+      <div class="circle" style="--i:19"></div>
+      <div class="circle" style="--i:20"></div>
+
+      <div class="glow" style="background: radial-gradient(circle at 50% 40%, rgba(0,255,150,0.35), transparent 25%);"></div>
+      <div class="glow" style="background: radial-gradient(circle at 50% 60%, rgba(200,50,255,0.18), transparent 25%); mix-blend-mode: screen; opacity:0.18;"></div>
+    </div>
+  </div>
+
+  <footer>
+    © Powered By Banxter Dev
+  </footer>
+</body>
+</html>
